@@ -6,7 +6,7 @@
 :root{--bg:#f1f4f6;--sf:#fff;--tx:#17222a;--mu:#5b6b75;--bd:#d3dce1;--ac:#0f6674;--ac2:#0a4a55;--acx:#fff;--wn:#a35f00;--wb:#fff3dc;--ok:#1f7a38;--ob:#e3f5e8;--er:#b3261e;--sh:0 1px 3px rgba(15,40,50,.12);--r:10px}
 @media(prefers-color-scheme:dark){:root{--bg:#10171b;--sf:#1a242a;--tx:#e6edf0;--mu:#9aabb4;--bd:#30424b;--ac:#4cb5c4;--ac2:#7fd0dc;--acx:#06191d;--wn:#f0b252;--wb:#3a2c10;--ok:#6fcb86;--ob:#17321f;--er:#ff8a80;--sh:none}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .top{background:linear-gradient(135deg,#0a4a55,#0f6674);color:#fff;box-shadow:var(--sh)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:20px 24px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}.brand small{display:block;font-size:12px;font-weight:400;opacity:.85}
@@ -16,19 +16,35 @@ main.wrap{padding:32px 24px 130px}
 button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:9px 15px;border-radius:8px;min-height:40px;transition:filter .15s}
 button:hover{filter:brightness(.96)}button.p{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}button.d{color:var(--er)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 16px;box-shadow:var(--sh)}.stat b{display:block;font-size:26px;line-height:1.1}.stat span{color:var(--mu);font-size:13px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--bd);font-size:14px;vertical-align:middle}th{color:var(--mu);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);font-size:13.5px;vertical-align:middle}th{color:var(--mu);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
 tbody tr:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}tr:last-child td{border-bottom:0}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:600}.p1{background:var(--wb);color:var(--wn)}.p2{background:var(--ob);color:var(--ok)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:600}.p1{background:var(--wb);color:var(--wn)}.p2{background:var(--ob);color:var(--ok)}.p3{background:color-mix(in srgb,var(--ac) 16%,var(--sf));color:var(--ac2)}
+.stw{position:relative;padding:0;vertical-align:middle}
+.stw::after{content:"";position:absolute;right:11px;top:50%;width:5px;height:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-75%) rotate(45deg);pointer-events:none}
+.st{appearance:none;-webkit-appearance:none;width:auto;height:28px;min-height:28px;padding:0 26px 0 12px;border:0;border-radius:99px;background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.st option{background:var(--sf);color:var(--tx)}
+select:not(.st){appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.logo-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px;border:1px dashed var(--bd);border-radius:10px}
+.logo-box img{width:76px;height:76px;object-fit:contain;background:#fff;border:1px solid var(--bd);border-radius:8px}
+.logo-box .meta{flex:1;min-width:170px}.logo-box b{display:block;word-break:break-all}.logo-box .acts{display:flex;gap:8px}
+label.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:0 16px;min-height:40px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;margin:0}
+.foot{display:flex;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--bd)}
+.ib{padding:7px 10px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);padding:24px;max-width:420px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{margin:0 0 8px;font-size:18px}dialog p{margin:0;color:var(--mu)}dialog .row{justify-content:flex-end;margin-top:22px}button.dg{background:var(--er);border-color:var(--er);color:#fff;font-weight:600}
 .empty{text-align:center;padding:40px 16px;color:var(--mu)}.empty b{display:block;color:var(--tx);font-size:17px;margin-bottom:4px}
 h2{font-size:20px;margin:0 0 12px}
 .sec{padding:22px 24px}.sec h3{margin:0 0 16px;font-size:17px}
 .g>*{min-width:0}.ac{white-space:nowrap}.stats{margin-bottom:20px}.tools{margin-bottom:18px}
-.g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;clear:both}@media(max-width:700px){.g>*{grid-column:span 6!important}.stats{gap:8px}.stat b{font-size:21px}}
+.tw table{table-layout:fixed;min-width:820px}th:nth-child(1){width:64px}th:nth-child(2){width:108px}th:nth-child(5){width:150px}th:nth-child(6){width:186px}th:nth-child(5),td:nth-child(5){text-align:center}th:last-child{text-align:right}
+td:first-child,th:first-child{padding-left:18px}th:last-child,td:last-child{padding-right:18px}td:first-child{font-variant-numeric:tabular-nums}
+.acs{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.acs button{height:32px;min-height:32px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;line-height:1}.acs .ib{width:32px;padding:0}.acs .ib svg{width:16px;height:16px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;clear:both}@media(max-width:700px){.g>*{grid-column:span 6!important}.stats{gap:8px;grid-template-columns:repeat(2,1fr)}.stat b{font-size:21px}}
 label{display:block;font-size:13px;color:var(--mu);font-weight:600;margin-bottom:3px}
 input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);min-height:40px}
 textarea{min-height:76px;resize:vertical}input[aria-invalid=true]{border-color:var(--er)}.err{color:var(--er);font-size:12.5px;min-height:0}
@@ -39,13 +55,18 @@ textarea{min-height:76px;resize:vertical}input[aria-invalid=true]{border-color:v
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .tt{background:#17222a;color:#fff;padding:10px 18px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.3);font-weight:600}.tt.bad{background:var(--er);color:#fff}
 .hide{display:none!important}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:900px){
+.tw table{table-layout:auto;min-width:0}thead{display:none}table,tbody,tr,td{display:block;width:100%}
+.card.tw{background:transparent;border:0;box-shadow:none;overflow:visible}tbody{display:flex;flex-direction:column;gap:14px}
+tr{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px}tbody tr:hover{background:var(--sf)}
+td[data-label=Cliente] br{display:none}td[data-label=Cliente] .hint{margin-left:6px}
+td,td:first-child,td:last-child{border:0;padding:3px 0}td:nth-child(5){text-align:left}
+td[data-label]::before{content:attr(data-label);display:inline-block;min-width:92px;color:var(--mu);font-size:12px;font-weight:600}
+td.ac{padding-top:10px}.acs{justify-content:stretch}.acs button{flex:1;height:38px}.acs .ib{flex:0 0 38px;width:38px}}
 @media(max-width:700px){
 .top .wrap{padding:16px}nav{width:100%}nav button{flex:1}main.wrap{padding:20px 14px 170px}.sec{padding:18px 16px}
-table{min-width:0}thead{display:none}table,tbody,tr,td{display:block;width:100%}
-tr{padding:12px 14px;border-bottom:1px solid var(--bd)}tr:last-child{border-bottom:0}td{border:0;padding:3px 0}
-td[data-label]::before{content:attr(data-label)": ";color:var(--mu);font-size:12px;font-weight:600}td.ac{padding-top:10px}td.ac button{width:48%}
-.actions .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions .sp{grid-column:span 2;order:-1;min-height:0}.actions .p{grid-column:span 2}
-.it .d{grid-column:span 2}.tools select{width:100%!important}}
+.actions .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions .sp{grid-column:span 2;order:-1;min-height:0}.actions .sp:empty{display:none}.actions button{width:100%;min-height:44px}
+.it .d{grid-column:span 2}.tools select{width:100%!important}.foot button{width:100%}.logo-box .acts{width:100%}.logo-box .acts>*{flex:1}}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="brand"><div>Sistema de OS<small>Assistência técnica</small></div></div>
 <nav aria-label="Principal"><button data-nav="vList">Ordens de serviço</button><button class="p" data-nav="new">+ Nova OS</button><button data-nav="vCfg">Layout do documento</button></nav></div></header>
@@ -53,19 +74,19 @@ td[data-label]::before{content:attr(data-label)": ";color:var(--mu);font-size:12
 <main class="wrap">
 <section id="vList"><div class="stats" id="stats"></div>
 <div class="tools"><input id="q" type="search" aria-label="Buscar OS" placeholder="Buscar por nº da OS, cliente, CPF/CNPJ, telefone, modelo ou cidade" style="flex:1;min-width:220px;width:auto">
-<select id="fs" aria-label="Filtrar por situação" style="width:auto"><option value="">Todas as situações</option><option>Em assistência</option><option>Finalizada</option></select></div>
-<div class="card tw"><table><thead><tr><th>OS</th><th>Abertura</th><th>Cliente</th><th>Equipamento</th><th>Situação</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<select id="fs" aria-label="Filtrar por situação" style="width:auto"><option value="">Todas as situações</option><option>Aberto</option><option>Em andamento</option><option>Finalizado</option></select></div>
+<div class="card tw"><table><thead><tr><th>OS</th><th>Abertura</th><th>Cliente</th><th>Equipamento</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 
 <section id="vForm" class="hide"><h2 id="fT">Nova OS</h2><div id="fs0"></div>
 <div class="card sec"><h3>Produtos e serviços (aparecem no Certificado de Garantia)</h3><div id="items"></div><div class="row"><button type="button" id="bAdd">+ Adicionar item</button><span class="hint">Preencha ao dar saída no produto.</span></div><div class="tot" id="tot"></div></div>
-<div class="actions"><div class="wrap"><button id="bBack">Voltar</button><button class="d hide" id="bDel">Excluir</button><span class="sp hint" id="dirty"></span>
-<button id="bIn">PDF de entrada</button><button id="bOut">PDF de garantia</button><button class="p" id="bSave">Salvar e gerar PDF (Ctrl+S)</button></div></div></section>
+<div class="actions"><div class="wrap"><button id="bBack">Voltar</button><span class="sp hint" id="dirty"></span>
+<button class="p" id="bSave">Salvar</button></div></div></section>
 
 <section id="vCfg" class="hide"><h2>Layout do documento</h2>
-<div class="card sec"><h3>Cabeçalho do PDF (empresa e logo)</h3><div class="g" id="cg"></div><div class="row" style="margin-top:12px"><button class="p" id="bCS">Salvar dados</button></div></div>
-<div class="card sec" style="margin-top:20px"><h3>Backup (cópia de segurança)</h3><p class="hint">As OS ficam salvas neste navegador. Baixe um backup com frequência e guarde em local seguro.</p>
-<div class="row"><button id="bEx">Baixar backup</button><label class="hint" style="margin:0">Restaurar: <input type="file" id="bIm" accept=".json" style="width:auto;min-height:0;border:0"></label></div></div></section>
+<div class="card sec"><h3>Cabeçalho do PDF (empresa e logo)</h3><div class="g" id="cg"></div><div class="foot"><button class="p" id="bCS">Salvar</button></div></div>
+</section>
 </main>
+<dialog id="dlg" aria-labelledby="dT"><h3 id="dT">Excluir OS</h3><p id="dM"></p><div class="row"><button id="dNo">Cancelar</button><button class="dg" id="dYes">Excluir</button></div></dialog>
 <script>
 "use strict";
 /* ===== Utilitários ===== */
@@ -81,17 +102,19 @@ const MASK={cep:v=>dig(v).slice(0,8).replace(/(\d{5})(\d)/,'$1-$2'),uf:v=>v.repl
 const Store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(x){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(x){toast('Não foi possível salvar neste navegador.',1);return false}}};
 let cfg=Object.assign({nome:'AUDIOPHONIC',tel:'+55 (11) 5052-2300',end:'Rua Javari, 476 - Mooca / São Paulo-SP Cep: 03.112-100',site:'www.audiophonic.net/ sac@audiophonic.net',logo:''},Store.get('os_cfg',{}));
-let orders=Store.get('os_orders',[]),cur=null,dirty=false;
+const STATUS=['Aberto','Em andamento','Finalizado'],SC={Aberto:'p1','Em andamento':'p3',Finalizado:'p2'};
+const normSt=s=>s=='Finalizada'?'Finalizado':STATUS.includes(s)?s:'Aberto';
+let orders=Store.get('os_orders',[]).map(o=>Object.assign(o,{status:normSt(o.status)})),cur=null,dirty=false;
 const nextNum=()=>Math.max(1,...orders.map(o=>(+o.num||0)+1));
 /* ===== Esquema do formulário ===== */
-const SCHEMA=[['1','Ordem de serviço',[['num','Nº da OS (se vazio, o sistema numera)','number',2],['dtAbertura','Data de abertura','date',2],['dtFinal','Data de finalização (saída)','date',2]]],
+const SCHEMA=[['1','Ordem de serviço',[['num','N° da OS','number',3],['dtAbertura','Data de abertura','date',3],['status','Situação','select',3],['dtFinal','Data de finalização (saída)','date',3]]],
 ['2','Cliente e endereço',[['cliente','Cliente *','text',4],['doc','CPF / CNPJ','text',2,'doc'],['rg','RG / IE','text',2],['tel','Telefones','text',2,'tel'],['email','E-mail','email',2],['cep','CEP','text',2,'cep'],['end','Endereço e número','text',4],['bairro','Bairro','text',2],['cidade','Cidade','text',3],['uf','UF','text',1,'uf'],['ref','Referência','text',2]]],
 ['3','Equipamento recebido',[['desc','Descrição','text',3],['modelo','Modelo','text',3],['marca','Marca','text',2],['serie','Nº de série','text',2],['nf','Nº da NF','text',1],['dtNf','Data da NF','date',1],['obs','Observação','textarea',6],['defeito','Solicitação / defeito','textarea',6]]],
 ['4','Diagnóstico e saída',[['laudo','Diagnóstico / laudo','textarea',6],['garantia','Garantia','text',2],['atendente','Atendente','text',2],['obsSaida','Observação final','text',2]]]];
-const CFG=[['nome','Nome da empresa','text',3],['tel','Telefone','text',3],['end','Endereço','text',6],['site','Site / e-mail','text',6]];
-const field=(f,at)=>`<div style="grid-column:span ${f[3]}"><label for="${at}_${f[0]}">${f[1]}</label>${f[2]=='textarea'?`<textarea id="${at}_${f[0]}" data-${at}="${f[0]}"></textarea>`:`<input id="${at}_${f[0]}" type="${f[2]}" data-${at}="${f[0]}"${f[4]?` data-m="${f[4]}"`:''} autocomplete="off">`}<div class="err" id="e_${f[0]}"></div></div>`;
+const CFG=[['nome','Nome da empresa','text',4],['tel','Telefone','text',2],['end','Endereço','text',6],['site','Site / e-mail','text',6]];
+const field=(f,at)=>`<div style="grid-column:span ${f[3]}"><label for="${at}_${f[0]}">${f[1]}</label>${f[2]=='select'?`<select id="${at}_${f[0]}" data-${at}="${f[0]}">${STATUS.map(s=>`<option>${s}</option>`).join('')}</select>`:f[2]=='textarea'?`<textarea id="${at}_${f[0]}" data-${at}="${f[0]}"></textarea>`:`<input id="${at}_${f[0]}" type="${f[2]}" data-${at}="${f[0]}"${f[4]?` data-m="${f[4]}"`:''} autocomplete="off">`}<div class="err" id="e_${f[0]}"></div></div>`;
 $('#fs0').innerHTML=SCHEMA.map(s=>`<div class="card sec" style="margin-bottom:20px"><h3>${s[1]}</h3><div class="g">${s[2].map(f=>field(f,'k')).join('')}</div></div>`).join('');
-$('#cg').innerHTML=CFG.map(f=>field(f,'c')).join('')+`<div style="grid-column:span 6"><label for="logo">Logo (imagem) <span id="lg"></span></label><input type="file" id="logo" accept="image/*"></div>`;
+$('#cg').innerHTML=CFG.map(f=>field(f,'c')).join('')+`<div style="grid-column:span 6"><label>Logo do documento</label><div class="logo-box"><img id="lp" alt="Logo selecionado"><div class="meta"><b id="ln"></b><span class="hint" id="lh"></span></div><div class="acts"><label class="btn" for="logo">Escolher imagem</label><button type="button" class="d" id="lx">Remover</button></div></div><input type="file" id="logo" accept="image/*" class="hide"></div>`;
 /* ===== Feedback ===== */
 function toast(m,bad){const t=document.createElement('div');t.className='tt'+(bad?' bad':'');t.textContent=m;$('#toast').append(t);setTimeout(()=>t.remove(),3200)}
 /* ===== Navegação ===== */
@@ -100,9 +123,9 @@ function leave(){return !dirty||confirm('Há alterações não salvas. Deseja sa
 function goList(){if(!leave())return;dirty=false;list();show('vList')}
 /* ===== Lista e busca ===== */
 function list(){const q=$('#q').value.toLowerCase().trim(),f=$('#fs').value;
- $('#stats').innerHTML=[['Total de OS',orders.length],['Em assistência',orders.filter(o=>o.status!='Finalizada').length],['Finalizadas',orders.filter(o=>o.status=='Finalizada').length]].map(s=>`<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('');
+ $('#stats').innerHTML=[['Total de OS',orders.length]].concat(STATUS.map(s=>[s,orders.filter(o=>o.status===s).length])).map(s=>`<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('');
  const l=orders.filter(o=>(!f||o.status===f)&&(!q||[o.num,o.cliente,o.modelo,o.cidade,o.doc,o.desc,o.tel,o.marca].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.num-a.num);
- $('#rows').innerHTML=l.length?l.map(o=>`<tr><td data-label="OS"><b>${e(o.num)}</b></td><td data-label="Abertura">${fd(o.dtAbertura)}</td><td data-label="Cliente">${e(o.cliente)}<br><span class="hint">${e(o.cidade)}${o.uf?'/'+e(o.uf):''}</span></td><td data-label="Equipamento">${e(o.desc)} ${e(o.modelo)}</td><td data-label="Situação"><span class="pill ${o.status=='Finalizada'?'p2':'p1'}">${e(o.status)}</span></td><td class="ac"><button data-o="${o.id}">Abrir</button> <button data-p="${o.id}" title="Gerar PDF">PDF</button></td></tr>`).join('')
+ $('#rows').innerHTML=l.length?l.map(o=>`<tr><td data-label="OS"><b>${e(o.num)}</b></td><td data-label="Abertura">${fd(o.dtAbertura)}</td><td data-label="Cliente">${e(o.cliente)}<br><span class="hint">${e(o.cidade)}${o.uf?'/'+e(o.uf):''}</span></td><td data-label="Equipamento">${e(o.desc)} ${e(o.modelo)}</td><td data-label="Situação"><span class="pill stw ${SC[o.status]}"><select class="st" data-s="${o.id}" aria-label="Situação da OS ${e(o.num)}">${STATUS.map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></span></td><td class="ac"><div class="acs"><button data-o="${o.id}">Abrir</button> <button data-p="${o.id}" title="Gerar PDF">PDF</button> <button class="ib d" data-d="${o.id}" title="Excluir OS" aria-label="Excluir OS ${e(o.num)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button></div></td></tr>`).join('')
  :`<tr><td colspan="6"><div class="empty"><b>${orders.length?'Nenhuma OS encontrada':'Nenhuma OS cadastrada ainda'}</b>${orders.length?'Tente outro termo de busca.':'Clique em “+ Nova OS” para registrar a primeira entrada.'}</div></td></tr>`}
 /* ===== Formulário ===== */
 function itemRow(i={}){const d=document.createElement('div');d.className='it';
@@ -111,9 +134,9 @@ function itemRow(i={}){const d=document.createElement('div');d.className='it';
 function total(){let t=0;$$('#items .it').forEach(r=>{const x=r.querySelectorAll('input');t+=nn(x[1].value)*nn(x[2].value)});$('#tot').textContent=t?'Total: R$ '+mo(t):''}
 function openF(o){cur=o?o.id:null;dirty=false;$('#dirty').textContent='';clearErr();
  $('#fT').textContent=o?'OS '+o.num+' – '+(o.cliente||''):'Nova OS';
- const d=o||{dtAbertura:new Date().toISOString().slice(0,10)};
+ const d=o||{dtAbertura:new Date().toISOString().slice(0,10),status:'Aberto'};
  $$('[data-k]').forEach(i=>i.value=d[i.dataset.k]==null?'':d[i.dataset.k]);$('#items').innerHTML='';(d.items||[]).forEach(itemRow);total();
- $('#bDel').classList.toggle('hide',!o);show('vForm')}
+ show('vForm')}
 function collect(){const d={};$$('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());
  d.items=$$('#items .it').map(r=>{const x=r.querySelectorAll('input,select');return{d:x[0].value.trim(),t:x[1].value,q:x[2].value,u:x[3].value}}).filter(i=>i.d);return d}
 function clearErr(){$$('.err').forEach(x=>x.textContent='');$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
@@ -126,9 +149,9 @@ function validate(d){const er={};
  if(d.dtFinal&&d.dtAbertura&&d.dtFinal<d.dtAbertura)er.dtFinal='Anterior à data de abertura.';return er}
 function save(){const d=collect(),er=validate(d);clearErr();const ks=Object.keys(er);
  if(ks.length){ks.forEach(k=>{$('#e_'+k).textContent=er[k];$('#k_'+k).setAttribute('aria-invalid','true')});$('#k_'+ks[0]).focus();toast('Corrija os campos destacados.',1);return null}
- d.num=+d.num||nextNum();d.status=d.dtFinal?'Finalizada':'Em assistência';
+ d.num=+d.num||nextNum();if(!STATUS.includes(d.status))d.status='Aberto';if(d.status==='Finalizado'&&!d.dtFinal)d.dtFinal=new Date().toISOString().slice(0,10);
  let o=orders.find(x=>x.id===cur);if(o)Object.assign(o,d);else{o=Object.assign({id:'o'+Date.now()},d);orders.push(o);cur=o.id}
- if(!Store.set('os_orders',orders))return null;dirty=false;$('#dirty').textContent='';$('#fT').textContent='OS '+o.num+' – '+o.cliente;$('#bDel').classList.remove('hide');return o}
+ if(!Store.set('os_orders',orders))return null;dirty=false;$('#dirty').textContent='';$('#fT').textContent='OS '+o.num+' – '+o.cliente;return o}
 function pdf(o,saida){
  if(!window.jspdf){alert('Para gerar o PDF, conecte à internet (só é preciso carregar a biblioteca do PDF).');return}
  const d=new jspdf.jsPDF({unit:'mm',format:'a4'});let y;
@@ -166,24 +189,29 @@ function pdf(o,saida){
   d.setFontSize(9.5);T('Atendente: '+(o.atendente||'Geral'),15,y+20);T('Cliente: ______________________________',100,y+20)}
  d.save('OS-'+o.num+(saida?'-garantia':'-entrada')+'.pdf')}
 
-const go=saida=>{const o=save();if(o){pdf(o,saida);toast('OS '+o.num+' salva · PDF de '+(saida?'garantia':'entrada')+' gerado')}};
+const go=()=>{const o=save();if(!o)return;dirty=false;list();show('vList');toast('OS '+o.num+' salva.')};
 /* ===== Eventos ===== */
 $$('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(!leave())return;dirty=false;if(n=='new')openF();else if(n=='vList')goList();else{fillCfg();show('vCfg')}});
-$('#bBack').onclick=goList;$('#bSave').onclick=()=>go(!!$('#k_dtFinal').value);$('#bIn').onclick=()=>go(false);$('#bOut').onclick=()=>go(true);
+$('#bBack').onclick=goList;$('#bSave').onclick=go;
 $('#bAdd').onclick=()=>{itemRow();dirty=true;$('#items .it:last-child input').focus()};
 $('#fs0').addEventListener('input',ev=>{const m=ev.target.dataset.m;if(m)ev.target.value=MASK[m](ev.target.value);dirty=true;$('#dirty').textContent='Alterações não salvas'});
 $('#items').addEventListener('input',()=>{total();dirty=true;$('#dirty').textContent='Alterações não salvas'});
 $('#q').oninput=list;$('#fs').onchange=list;
 $('#rows').onclick=ev=>{const a=ev.target.closest('[data-o]'),p=ev.target.closest('[data-p]');
- if(a)openF(orders.find(x=>x.id==a.dataset.o));if(p){const o=orders.find(x=>x.id==p.dataset.p);pdf(o,o.status=='Finalizada')}};
-$('#bDel').onclick=()=>{if(!confirm('Excluir esta OS definitivamente? Esta ação não pode ser desfeita.'))return;orders=orders.filter(x=>x.id!==cur);Store.set('os_orders',orders);dirty=false;toast('OS excluída.');goList()};
+ if(a)openF(orders.find(x=>x.id==a.dataset.o));if(p){const o=orders.find(x=>x.id==p.dataset.p);pdf(o,o.status==='Finalizado')}
+ const x=ev.target.closest('[data-d]');if(x)askDel(x.dataset.d)};
+$('#rows').onchange=ev=>{const s=ev.target.closest('[data-s]');if(!s)return;const o=orders.find(x=>x.id==s.dataset.s);o.status=s.value;if(o.status==='Finalizado'&&!o.dtFinal)o.dtFinal=new Date().toISOString().slice(0,10);Store.set('os_orders',orders);list();toast('Situação da OS '+o.num+': '+o.status+'.')};
+let delId=null;
+function askDel(id){const o=orders.find(x=>x.id===id);if(!o)return;delId=id;$('#dM').textContent='Tem certeza que deseja excluir a OS '+o.num+(o.cliente?' ('+o.cliente+')':'')+'? Esta ação não pode ser desfeita.';$('#dlg').showModal()}
+$('#dNo').onclick=()=>$('#dlg').close();
+$('#dYes').onclick=()=>{const o=orders.find(x=>x.id===delId);orders=orders.filter(x=>x.id!==delId);Store.set('os_orders',orders);$('#dlg').close();list();toast('OS '+(o?o.num:'')+' excluída.')};
 document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()=='s'&&!$('#vForm').classList.contains('hide')){ev.preventDefault();$('#bSave').click()}});
 addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}});
 /* ===== Configurações e backup ===== */
-function fillCfg(){$$('[data-c]').forEach(i=>i.value=cfg[i.dataset.c]||'');$('#lg').textContent=cfg.logo?'(logo carregado)':''}
+function showLogo(){const on=!!cfg.logo;$('#lp').classList.toggle('hide',!on);if(on)$('#lp').src=cfg.logo;$('#ln').textContent=on?(cfg.logoName||'Imagem selecionada'):'Nenhuma imagem selecionada';$('#lh').textContent=on?'Esta imagem aparece no canto esquerdo do PDF.':'Escolha uma imagem para aparecer no PDF.';$('#lx').classList.toggle('hide',!on)}
+function fillCfg(){$$('[data-c]').forEach(i=>i.value=cfg[i.dataset.c]||'');showLogo()}
+$('#lx').onclick=()=>{cfg.logo='';cfg.logoName='';Store.set('os_cfg',cfg);showLogo();toast('Imagem removida.')};
 $('#bCS').onclick=()=>{$$('[data-c]').forEach(i=>cfg[i.dataset.c]=i.value.trim());if(Store.set('os_cfg',cfg))toast('Dados da empresa salvos.')};
-$('#logo').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,300/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cfg.logo=c.toDataURL('image/jpeg',.9);Store.set('os_cfg',cfg);$('#lg').textContent='(logo carregado)';toast('Logo salvo.')};im.onerror=()=>toast('Imagem inválida.',1);im.src=r.result};r.readAsDataURL(f)};
-$('#bEx').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,cfg,orders})],{type:'application/json'}));a.download='backup-os-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Backup baixado.')};
-$('#bIm').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.orders))throw 0;if(!confirm('Substituir as '+orders.length+' OS atuais por '+d.orders.length+' do backup?'))return;orders=d.orders;Object.assign(cfg,d.cfg||{});Store.set('os_orders',orders);Store.set('os_cfg',cfg);toast('Backup restaurado: '+orders.length+' OS.')}catch(x){toast('Arquivo de backup inválido.',1)}};r.readAsText(f)};
+$('#logo').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,300/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cfg.logo=c.toDataURL('image/jpeg',.9);cfg.logoName=f.name;Store.set('os_cfg',cfg);showLogo();toast('Imagem selecionada e salva.')};im.onerror=()=>toast('Imagem inválida.',1);im.src=r.result};r.readAsDataURL(f);ev.target.value=''};
 list();show('vList');
 </script></body></html>
